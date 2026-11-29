@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "library",
+  "tagline": "One player, one profile, every Unity game.",
+  "summary": "Unity.Shared is the package every MindAttic Unity game references for player profiles, a single versioned settings.json per player, a session mute and a shared headless test mode.",
+  "pitchTitle": "Stop rewriting the settings screen's plumbing",
+  "pitch": [
+    "Every game needs the same unglamorous layer: who is playing, what volume they like, what language they read, and a settings file that survives a crash. Unity.Shared is that layer, written once, so a player's name, colour, volumes and language look the same from game to game.",
+    "Getting the player's identity is one line: `Profiles.Current.Settings.Common.DisplayName`. Profiles can be listed, selected, created, renamed and deleted, and a deleted profile is moved to a trash folder rather than erased.",
+    "The file format is built to be hard to break. Writes are atomic, a damaged or hand-edited file is set aside and defaults are used instead of crashing, and fields written by a newer version of a game are kept when an older one loads and saves the same file.",
+    "The core has no engine references and builds as .NET Standard 2.1, so any game logic that reads settings can be covered by plain `dotnet test`, without opening Unity."
+  ],
+  "audience": [
+    { "title": "Unity game developers", "text": "Drop in profiles, typed settings and safe saves instead of building them again for each project." },
+    { "title": "Studios with several games", "text": "Give players one consistent identity and settings layout across every title." },
+    { "title": "Test and CI engineers", "text": "Run the real game headless, muted and pointed at a throwaway profile folder, then wait on one log line." }
+  ],
+  "features": [
+    { "title": "Player profiles", "text": "List, select, create, rename (case-only too) and delete profiles. One `Profile` object per profile, so a settings change is seen everywhere in the game." },
+    { "title": "Typed common settings", "text": "Music and SFX volume, mutes, reduce motion, language, display name and player colour, plus a free-form `game` block each game owns." },
+    { "title": "Files that survive", "text": "Atomic writes through a temp file, UTF-8 without BOM and LF line endings. A damaged file is renamed `settings.json.bad-<timestamp>` and loading never throws." },
+    { "title": "Forward compatible", "text": "Unknown fields at every level are kept and written back, and a file from a newer version is still read and keeps its version number." },
+    { "title": "No JSON dependency", "text": "A small strict JSON reader and writer that keeps key order and exact number text, behind an `IJsonCodec` you can swap for your own." },
+    { "title": "Stable player colour", "text": "Until a player picks one, their colour comes from an 8-colour palette chosen from the profile name, the same on every run." },
+    { "title": "Session mute", "text": "`-muted` or `MINDATTIC_CLI_MUTED=1` silences one run for tests and automation without touching the player's saved volumes." },
+    { "title": "Headless mode", "text": "`--headless` or `MINDATTIC_HEADLESS=1` runs the real game muted, in the background with vSync off, and logs `MINDATTIC_HEADLESS_READY <productName>` for scripts to wait on." },
+    { "title": "Testable core", "text": "`Unity.Shared.Core` is engine-free, builds with warnings as errors, and is covered by an NUnit suite of the format, the profile store and the headless switch." }
+  ],
+  "stepsTitle": "From package to player identity",
+  "steps": [
+    { "title": "Clone it beside your game", "text": "Unity.Shared is a local UPM package, referenced by path from the sibling checkout." },
+    { "title": "Add one manifest line", "text": "Point `com.mindattic.unity.shared` at the package folder in `Packages/manifest.json`." },
+    { "title": "Read the player", "text": "The package roots itself at `Application.persistentDataPath` before the first scene loads; `Profiles.Current` is ready." },
+    { "title": "Save safely", "text": "Change any setting and call `Profiles.Current.SaveSettings()` for an atomic write." }
+  ],
+  "quickstart": {
+    "title": "Add it to a game",
+    "text": "In `Packages/manifest.json`, with Unity.Shared cloned next to the game's repo:",
+    "lang": "json",
+    "code": "\"com.mindattic.unity.shared\": \"file:../../Unity.Shared/unity/com.mindattic.unity.shared\""
+  },
+  "stack": ["C# 9", "Unity 6", ".NET Standard 2.1", "NUnit"],
+  "ecosystem": {
+    "text": [
+      "Unity.Shared sits under every MindAttic Unity game: GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve and the Unity.Rea games all reference it by path.",
+      "It deliberately stays small. Networking lives in Unity.Multiplayer, UI in MindAttic.Components, and Unreal games get the same headless contract from Unreal.Shared."
+    ],
+    "related": [
+      { "name": "Unity.Multiplayer", "text": "The sibling package for networked play" },
+      { "name": "Unreal.Shared", "text": "The same headless contract for Unreal games" },
+      { "name": "GridGame.Unity", "text": "A tactics RPG built on it" },
+      { "name": "Unity.Cursory", "text": "A co-op physics puzzle built on it" },
+      { "name": "Unity.Eve", "text": "A survival-horror RPG slice built on it" }
+    ]
+  },
+  "status": {
+    "stage": "Stable",
+    "headline": "Working in every game; heading for a whole-number release",
+    "text": "Profiles, settings v1, the JSON codec, atomic files, the session mute and headless mode are all built and in use at version 1.1.0. What remains is a bug hunt, a compile pass across every consuming game, and release 2 with a changelog.",
+    "milestone": "Unity.Shared 2: the stable profile, settings and headless package every game uses."
+  },
+  "callToAction": "Give your players one identity",
+  "license": "MIT"
+}
