@@ -13,6 +13,12 @@ Shared Unity package for every MindAttic game: player profiles with one versione
 └── .trash/Old~20261021T101500Z/   deleted profiles, moved aside, never erased
 ```
 
+## Scope
+
+The complete package, every epic, feature and story with what is built, is in [SPEC.md](SPEC.md). The current
+finish line, MS-40 "Unity.Shared 2", is in [RELEASE.md](RELEASE.md), and the rules that keep the package coherent
+are in [BIBLE.md](BIBLE.md).
+
 ## Why
 
 - Every MindAttic game keeps players, settings and saves the same way, so a player's name, colour, volumes and language look the same from game to game.

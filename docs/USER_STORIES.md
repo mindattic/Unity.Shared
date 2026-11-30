@@ -50,7 +50,15 @@ _Nothing recorded yet._
 | MAU-T27 | 2026-11-27 | feature | open | Find and fix the real bugs left in profiles, settings, JSON and headless | — |
 | MAU-T28 | 2026-11-27 | feature | open | Every game that references com.mindattic.unity.shared compiles against main | — |
 | MAU-T29 | 2026-11-27 | feature | open | Release 2 is cut with a changelog and a whole-number version | — |
-| MAU-T30 | 2026-11-27 | feature | open | README links the bible and charter | — |
+| MAU-T30 | 2026-11-27 | feature | closed | README links the bible and charter | children done |
 | MAU-T31 | 2026-11-27 | chore | open | Batch-compile the games that reference com.mindattic.unity.shared (GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the 7 Unity.Rea.* games) against Unity.Shared main; fix any package-side break here and file a ticket in the game repo for any game-side break. Note the results on this ticket. | — |
 | MAU-T32 | 2026-11-27 | chore | open | Add CHANGELOG.md (initial profiles/settings v1 package, session mute, headless mode), set unity/com.mindattic.unity.shared/package.json to 2.0.0 (HOUSE-LAW-1 whole-number versioning), update the README status badge, tag v2 and push the tag. | — |
-| MAU-T33 | 2026-11-27 | docs | open | README.md gets a Documentation section linking docs/BIBLE.md and docs/RELEASE.md. Docs only. | — |
+| MAU-T33 | 2026-11-27 | docs | closed | README.md gets a Documentation section linking docs/BIBLE.md and docs/RELEASE.md. Docs only. | MAT-T360 done by MAT-T395: docs/overview.md Scope links BIBLE.md, RELEASE.md and SPEC.md |
+| MAU-T34 | 2026-11-27 | feature | wont-do | MS-40 check #2 (exists) fails: package.json version is 2.0.0 and CHANGELOG.md exists | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| MAU-T35 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 0fbdb3d |
+| MAU-T36 | 2026-11-29 | chore | open | COORDINATE: point Unity.Shared's references to GridGame.Unity (and GridGame.Studio, Assets/GridGame, the package id if changed) at the new Convergence names | — |
+| MAU-T37 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| MAU-T38 | 2026-11-30 | feature | closed | Player profiles with one settings.json each, the session mute and headless mode | built: docs/BIBLE.md Â§6 |
+| MAU-T39 | 2026-11-30 | feature | closed | Profiles, mindattic.settings v1, MiniJson and atomic files | built: docs/BIBLE.md Â§6 |
+| MAU-T40 | 2026-11-30 | feature | closed | The standard app icon and the published docs | built: docs/BIBLE.md Â§6 |
+| MAU-T41 | 2026-11-30 | feature | closed | The muted and headless switches change only the current run, never the saved settings | built: docs/BIBLE.md §6 |
