@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+**Place in the ecosystem:** An engine kit (`docs/ECOSYSTEM.md` §2.1): the profile, settings, mute and headless code every MindAttic Unity game shares.
+
 Unity.Shared (`com.mindattic.unity.shared`) is the Unity package every MindAttic game references for the player's
 profile and its one settings.json, the session mute and the shared `--headless` mode. It is for MindAttic's Unity
 games (GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the Unity.Rea.*
@@ -107,7 +109,7 @@ The package is bug-hunted and every consuming game compiles against main.
   Acceptance:
   - Given GridGame's folder move, when it lands, then `CommonSettings.cs`, the docs and the brochure use the new name.
 
-### E3. Release 2 — MAU-T26 — MS-40
+### E3. Polish and release 2 — MAU-T26 — MS-40
 The package ships as documented whole-number release 2. This epic is the release's polish and release step.
 
 #### F3.1 Changelog and version — MAU-T29 — MS-40
@@ -132,6 +134,7 @@ The package ships as documented whole-number release 2. This epic is the release
 - **Versioning:** whole-number versions (HOUSE-LAW-1).
 
 ## 6. Interfaces and dependencies
+- **Platform owners it relies on** (`docs/ECOSYSTEM.md`): none; it is itself the platform for Unity profiles and settings (UI controls stay in MindAttic.Components).
 - **Uses:** nothing outside Unity; its JSON codec is its own.
 - **Used by:** GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the Unity.Rea.*
   games, by `file:../../Unity.Shared/unity/com.mindattic.unity.shared`; Unity.Multiplayer's front end reads the
@@ -147,3 +150,4 @@ The package ships as documented whole-number release 2. This epic is the release
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, code and the ticket history; release 2 is the finished product; MAU-T36 seated under MAU-T28; MAU-T33 done in the overview | MAT-T395 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |

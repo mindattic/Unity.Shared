@@ -47,7 +47,7 @@ _Nothing recorded yet._
 | MAU-T24 | 2026-11-24 | fix | open | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | — |
 | MAU-T25 | 2026-11-27 | feature | open | The package is bug-hunted and every consuming game compiles against main | — |
 | MAU-T26 | 2026-11-27 | feature | open | The package ships as documented whole-number release 2 | — |
-| MAU-T27 | 2026-11-27 | feature | open | Find and fix the real bugs left in profiles, settings, JSON and headless | — |
+| MAU-T27 | 2026-11-27 | feature | open | Profiles, settings, JSON and headless mode have no known bugs | — |
 | MAU-T28 | 2026-11-27 | feature | open | Every game that references com.mindattic.unity.shared compiles against main | — |
 | MAU-T29 | 2026-11-27 | feature | open | Release 2 is cut with a changelog and a whole-number version | — |
 | MAU-T30 | 2026-11-27 | feature | closed | README links the bible and charter | children done |
