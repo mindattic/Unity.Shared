@@ -70,8 +70,15 @@ namespace Unity.Shared.Core.Json
             return double.IsNaN(d) || double.IsInfinity(d) ? fallback : d;
         }
 
-        /// <summary>The number at <paramref name="key"/> as a float, or <paramref name="fallback"/>.</summary>
-        public float GetFloat(string key, float fallback = 0) => (float)GetDouble(key, fallback);
+        /// <summary>
+        /// The number at <paramref name="key"/> as a float, or <paramref name="fallback"/> when it is missing, not a
+        /// number or not finite as a float (a finite double beyond float range, such as 1e39, would cast to an infinity).
+        /// </summary>
+        public float GetFloat(string key, float fallback = 0)
+        {
+            float f = (float)GetDouble(key, fallback);
+            return float.IsNaN(f) || float.IsInfinity(f) ? fallback : f;
+        }
 
         /// <summary>The whole number at <paramref name="key"/>, or <paramref name="fallback"/> when it is missing or not a whole number in range.</summary>
         public long GetLong(string key, long fallback = 0) =>
