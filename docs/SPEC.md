@@ -97,12 +97,14 @@ Player profiles with one settings.json each, the session mute and headless mode.
 ### E2. Stable package — MAU-T25 — MS-40
 The package is bug-hunted and every consuming game compiles against main.
 
-#### F2.1 Bug hunt — MAU-T27 — MS-40
-- **S2.1.1 Exhaustive bug hunt** — MAU-T24 — MS-40
+#### F2.1 Bug hunt — MAU-T27 — built
+- **S2.1.1 Exhaustive bug hunt** — MAU-T24 — built
   As a player, I want the package's real bugs found and fixed, so that release 2 is solid.
   Acceptance:
   - Given profiles, settings, JSON and headless, when the hunt ends, then every confirmed bug is fixed under its own
     ticket.
+  Evidence: 1 found, 1 fixed: MAU-T46 (`JsonObject.GetFloat` gave an infinity for a number beyond float range),
+  1b6f5dd.
 
 #### F2.2 Consumers compile — MAU-T28 — MS-40
 - **S2.2.1 Consumer compile pass** — MAU-T31 — MS-40
@@ -170,3 +172,4 @@ The package ships as documented whole-number release 2. This epic is the release
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, code and the ticket history; release 2 is the finished product; MAU-T36 seated under MAU-T28; MAU-T33 done in the overview | MAT-T395 |
 | 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
 | 2026-12-01 | Build-up plan phase: ledger 19/19 read and seated (R12); debt S1.2.3 (MAU-T42) filed under F1.2 without reopening it (R13), required by MAU-T31, T32 and T45; membranes S2.2.3 (MAU-T45), S2.0.1 (MAU-T43), S3.0.1 (MAU-T44) | MAU-T42 |
+| 2026-12-01 | Build phase: S2.1.1 built (one bug, MAU-T46); F2.1 built | MAU-T24 |
