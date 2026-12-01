@@ -62,7 +62,7 @@ _Nothing recorded yet._
 | MAU-T39 | 2026-11-30 | feature | closed | Profiles, mindattic.settings v1, MiniJson and atomic files | built: docs/BIBLE.md Â§6 |
 | MAU-T40 | 2026-11-30 | feature | closed | The standard app icon and the published docs | built: docs/BIBLE.md Â§6 |
 | MAU-T41 | 2026-11-30 | feature | closed | The muted and headless switches change only the current run, never the saved settings | built: docs/BIBLE.md §6 |
-| MAU-T42 | 2026-12-01 | chore | open | Abstract and rebuild the session switches: move the -muted reading and SessionMuted out of the Profiles facade into one reader shared with Headless, with obsolete forwarders | — |
+| MAU-T42 | 2026-12-01 | chore | closed | Abstract and rebuild the session switches: move the -muted reading and SessionMuted out of the Profiles facade into one reader shared with Headless, with obsolete forwarders | 94031e5 |
 | MAU-T43 | 2026-12-01 | feature | open | Membrane of MAU-T25: the bug hunt (MAU-T27) and the consumer compile (MAU-T28) meet at main; the compile ran on a main holding every hunt fix | — |
 | MAU-T44 | 2026-12-01 | feature | open | Membrane of MAU-T26: the release cut (MAU-T29) and the docs links (MAU-T30) meet in what release 2 shows; version, changelog and docs agree | — |
 | MAU-T45 | 2026-12-01 | feature | open | Membrane of MAU-T28: the GridGame rename (MAU-T36) and the consumer compile (MAU-T31) meet in the consumer list; every game, by its current name, compiles against main | — |
