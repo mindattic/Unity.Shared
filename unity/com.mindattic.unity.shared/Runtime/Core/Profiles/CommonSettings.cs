@@ -51,32 +51,32 @@ namespace Unity.Shared.Core
 
         /// <summary>
         /// Music volume, 0-1 (stored values outside that are clamped on read and write). Reads 0 while
-        /// <see cref="Profiles.SessionMuted"/> is on; the stored value is kept and still saved.
+        /// <see cref="SessionSwitches.Muted"/> is on; the stored value is kept and still saved.
         /// </summary>
         public float MusicVolume
         {
-            get => Profiles.SessionMuted ? 0f : Clamp01(Data.GetFloat(Keys.MusicVolume, DefaultMusicVolume));
+            get => SessionSwitches.Muted ? 0f : Clamp01(Data.GetFloat(Keys.MusicVolume, DefaultMusicVolume));
             set => Data.Set(Keys.MusicVolume, Clamp01(value));
         }
 
-        /// <summary>Sound-effect volume, 0-1. Reads 0 while <see cref="Profiles.SessionMuted"/> is on.</summary>
+        /// <summary>Sound-effect volume, 0-1. Reads 0 while <see cref="SessionSwitches.Muted"/> is on.</summary>
         public float SfxVolume
         {
-            get => Profiles.SessionMuted ? 0f : Clamp01(Data.GetFloat(Keys.SfxVolume, DefaultSfxVolume));
+            get => SessionSwitches.Muted ? 0f : Clamp01(Data.GetFloat(Keys.SfxVolume, DefaultSfxVolume));
             set => Data.Set(Keys.SfxVolume, Clamp01(value));
         }
 
-        /// <summary>Music muted. Reads true while <see cref="Profiles.SessionMuted"/> is on.</summary>
+        /// <summary>Music muted. Reads true while <see cref="SessionSwitches.Muted"/> is on.</summary>
         public bool MuteMusic
         {
-            get => Profiles.SessionMuted || Data.GetBool(Keys.MuteMusic, false);
+            get => SessionSwitches.Muted || Data.GetBool(Keys.MuteMusic, false);
             set => Data.Set(Keys.MuteMusic, value);
         }
 
-        /// <summary>Sound effects muted. Reads true while <see cref="Profiles.SessionMuted"/> is on.</summary>
+        /// <summary>Sound effects muted. Reads true while <see cref="SessionSwitches.Muted"/> is on.</summary>
         public bool MuteSfx
         {
-            get => Profiles.SessionMuted || Data.GetBool(Keys.MuteSfx, false);
+            get => SessionSwitches.Muted || Data.GetBool(Keys.MuteSfx, false);
             set => Data.Set(Keys.MuteSfx, value);
         }
 

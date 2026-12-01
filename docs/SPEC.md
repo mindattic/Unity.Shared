@@ -75,12 +75,15 @@ Player profiles with one settings.json each, the session mute and headless mode.
   Acceptance:
   - Given `tools/Start-Headless.ps1`, when a player starts, then it logs `MINDATTIC_HEADLESS_READY <productName>`.
   Evidence: f51d7c5.
-- **S1.2.3 One session-switch reader** (debt) — MAU-T42 — MS-40
+- **S1.2.3 One session-switch reader** (debt) — MAU-T42 — built
   As a game developer, I want the session switches read in one place, so that mute and headless parse the command line
   the same way and the profiles facade holds only profiles.
   Acceptance:
   - Given `-muted`, `MINDATTIC_CLI_MUTED=1` or `--headless`, when a game starts, then the session is muted and
     settings.json is not written, as before; the parsing exists once; `Profiles` keeps only obsolete forwarders.
+  Evidence: `Runtime/Core/SessionSwitches.cs` (`Muted`, `MuteRequested`, `IsTruthy`, `HasSwitch`, `CommandLineArgs`,
+  read by `Headless.Requested` and `Profiles.OverrideRoot`), `Runtime/SessionSwitchesBootstrap.cs`; forwarders on
+  `Profiles` are `[Obsolete]` until after release 2.
 
 #### F1.3 Shared assets and docs — MAU-T40 — built
 - **S1.3.1 Standard app icon** — MAU-T14 — built
@@ -173,3 +176,4 @@ The package ships as documented whole-number release 2. This epic is the release
 | 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
 | 2026-12-01 | Build-up plan phase: ledger 19/19 read and seated (R12); debt S1.2.3 (MAU-T42) filed under F1.2 without reopening it (R13), required by MAU-T31, T32 and T45; membranes S2.2.3 (MAU-T45), S2.0.1 (MAU-T43), S3.0.1 (MAU-T44) | MAU-T42 |
 | 2026-12-01 | Build phase: S2.1.1 built (one bug, MAU-T46); F2.1 built | MAU-T24 |
+| 2026-12-01 | Build phase: debt S1.2.3 built: `SessionSwitches` owns the mute and the switch parsing; `Profiles` mute members are obsolete forwarders, to be removed after release 2 | MAU-T42 |

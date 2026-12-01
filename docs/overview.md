@@ -34,7 +34,7 @@ are in [BIBLE.md](BIBLE.md).
 - **Safe files**: atomic writes (temp file, then replace), UTF-8 without BOM, LF, damaged files renamed `settings.json.bad-<timestamp>`.
 - **JSON without a dependency**: a small strict JSON reader/writer that keeps key order and exact number text, behind an injectable `IJsonCodec`.
 - **Root override** for tests and automation: `Profiles.UseRoot(path)`, the `MINDATTIC_PROFILES_ROOT` environment variable or a `-profiles-root <path>` command-line switch.
-- **Session mute** for tests and automation: the `MINDATTIC_CLI_MUTED=1` environment variable or a `-muted` command-line switch (read before the first scene loads, like the root override) mutes all audio for that run only. `CommonSettings` then reports music and SFX muted at volume 0, but settings.json is never written: the player's saved volumes and mutes are untouched. `Profiles.SessionMuted` turns it on or off from code.
+- **Session mute** for tests and automation: the `MINDATTIC_CLI_MUTED=1` environment variable or a `-muted` command-line switch (read before the first scene loads, like the root override) mutes all audio for that run only. `CommonSettings` then reports music and SFX muted at volume 0, but settings.json is never written: the player's saved volumes and mutes are untouched. `SessionSwitches.Muted` turns it on or off from code (`Profiles.SessionMuted`, `MutedOverride()` and `ApplyMutedOverride()` still forward to it, marked obsolete, until after release 2).
 - **Headless mode** for scripted and automated testing, off by default: `--headless` (or `-headless`) or `MINDATTIC_HEADLESS=1` runs the real game muted, in the background, vSync off, and logs one `MINDATTIC_HEADLESS_READY <productName>` line; `Headless.IsActive` / `Headless.WhenActive(...)` let a game add its own opt-ins. `tools/Start-Headless.ps1` launches a built player that way with no window. See [Headless mode](#headless-mode).
 
 ## Quick start
@@ -138,6 +138,8 @@ All in `Unity.Shared.Core` (engine-free) unless noted.
 | `Headless.IsActive` (get/set), `Headless.WhenActive(cb)`, `Headless.Activated`, `Headless.Reset()` | Headless mode (see [Headless mode](#headless-mode)). |
 | `Headless.Requested(args, envValue)`, `Headless.ReadyLine(name)` | The switch/variable parsing and the ready line. |
 | `HeadlessBootstrap.Apply()` | The package's headless effects (`Unity.Shared`); called for you. |
+| `SessionSwitches.Muted` (get/set), `MuteRequested()`, `ApplyMuteRequest()` | The session mute; `SessionSwitchesBootstrap` (`Unity.Shared`) applies `-muted` / `MINDATTIC_CLI_MUTED` for you. |
+| `SessionSwitches.IsTruthy(v)`, `HasSwitch(args, ...)`, `CommandLineArgs()` | The one switch and variable parser the mute, headless mode and the root override share. |
 
 ## Headless mode
 
@@ -147,7 +149,7 @@ One optional launch mode, the same in every MindAttic Unity and Unreal game (Unr
 
 **What the package does when it is on** (`HeadlessBootstrap`; nothing game-specific):
 
-- turns on the session mute (`Profiles.SessionMuted`; settings.json is never written, as with `-muted`);
+- turns on the session mute (`SessionSwitches.Muted`; settings.json is never written, as with `-muted`);
 - sets `Application.runInBackground = true` and `QualitySettings.vSyncCount = 0`;
 - logs exactly one line, `MINDATTIC_HEADLESS_READY <Application.productName>`, without a stack trace, for scripts to wait on.
 
@@ -190,8 +192,10 @@ The repo was MindAttic.Unity, then MindAttic.Unity.Shared, and is now Unity.Shar
 ```text
 unity/com.mindattic.unity.shared/
   package.json
-  Runtime/Unity.Shared.asmdef          ProfilesBootstrap (persistentDataPath), HeadlessBootstrap, Unity colour helpers
+  Runtime/Unity.Shared.asmdef          ProfilesBootstrap (persistentDataPath), SessionSwitchesBootstrap (-muted),
+                                       HeadlessBootstrap, UnityColorExtensions
   Runtime/Core/Unity.Shared.Core.asmdef engine-free
+  Runtime/Core/SessionSwitches.cs       the session mute and the one switch/variable parser
   Runtime/Core/Headless.cs              the --headless / MINDATTIC_HEADLESS switch
   Runtime/Core/Json/                    MiniJson, JsonObject, IJsonCodec
   Runtime/Core/Profiles/                Profiles, ProfileStore, Profile, ProfileSettings, CommonSettings, RgbColor, AtomicFile

@@ -8,7 +8,7 @@ namespace Unity.Shared.Core
     /// The shared, off-by-default headless mode for scripted and automated testing: the real game, no window,
     /// driven and queried by a script. On when the command line has <c>--headless</c> (or <c>-headless</c>, any
     /// case) or the environment sets <c>MINDATTIC_HEADLESS=1</c>; with neither, nothing changes. In Unity the
-    /// package's <c>HeadlessBootstrap</c> then mutes the session (<see cref="Profiles.SessionMuted"/>, settings.json
+    /// package's <c>HeadlessBootstrap</c> then mutes the session (<see cref="SessionSwitches.Muted"/>, settings.json
     /// untouched), sets <c>Application.runInBackground</c>, turns vSync off and logs one
     /// <see cref="ReadyMarker"/> line. The window itself is the launcher's job (<c>-batchmode -nographics</c>,
     /// see <c>tools/Start-Headless.ps1</c>). Games add their own opt-ins (skip the main menu, ...) with
@@ -103,43 +103,17 @@ namespace Unity.Shared.Core
             string.IsNullOrWhiteSpace(productName) ? ReadyMarker : ReadyMarker + " " + productName.Trim();
 
         /// <summary>Whether this process's environment variable or command line asks for headless mode.</summary>
-        public static bool Requested()
-        {
-            string[] args;
-            try
-            {
-                args = Environment.GetCommandLineArgs();
-            }
-            catch (NotSupportedException)
-            {
-                args = Array.Empty<string>();
-            }
-            return Requested(args, Environment.GetEnvironmentVariable(EnvironmentVariable));
-        }
+        public static bool Requested() =>
+            Requested(SessionSwitches.CommandLineArgs(), Environment.GetEnvironmentVariable(EnvironmentVariable));
 
         /// <summary>
         /// Whether <paramref name="commandLineArgs"/> or <paramref name="environmentValue"/> (the value of
         /// <see cref="EnvironmentVariable"/>) asks for headless mode: either switch spelling in any case, or
         /// <c>1</c>/<c>true</c>/<c>yes</c>/<c>on</c>. Null or empty inputs ask for nothing.
         /// </summary>
-        public static bool Requested(IEnumerable<string> commandLineArgs, string environmentValue)
-        {
-            if (!string.IsNullOrWhiteSpace(environmentValue))
-            {
-                switch (environmentValue.Trim().ToLowerInvariant())
-                {
-                    case "1": case "true": case "yes": case "on": return true;
-                }
-            }
-            if (commandLineArgs == null) return false;
-            foreach (string a in commandLineArgs)
-            {
-                if (string.Equals(a, CommandLineSwitch, StringComparison.OrdinalIgnoreCase)
-                    || string.Equals(a, ShortCommandLineSwitch, StringComparison.OrdinalIgnoreCase))
-                    return true;
-            }
-            return false;
-        }
+        public static bool Requested(IEnumerable<string> commandLineArgs, string environmentValue) =>
+            SessionSwitches.IsTruthy(environmentValue)
+            || SessionSwitches.HasSwitch(commandLineArgs, CommandLineSwitch, ShortCommandLineSwitch);
 
         /// <summary>Forgets the resolved value, any override and every <see cref="Activated"/> handler (tests).</summary>
         public static void Reset()

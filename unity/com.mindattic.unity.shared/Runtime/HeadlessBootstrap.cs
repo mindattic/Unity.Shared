@@ -5,7 +5,7 @@ namespace Unity.Shared
 {
     /// <summary>
     /// Applies the package's side of <see cref="Headless"/> mode before the first scene loads: the session mute
-    /// (<see cref="Profiles.SessionMuted"/>, never written to settings.json), <c>Application.runInBackground</c>,
+    /// (<see cref="SessionSwitches.Muted"/>, never written to settings.json), <c>Application.runInBackground</c>,
     /// vSync off, and one <c>MINDATTIC_HEADLESS_READY &lt;productName&gt;</c> log line for scripts to wait for. Nothing
     /// game-specific; with headless mode off it does nothing. The no-window part is the launcher's
     /// (<c>-batchmode -nographics</c>, <c>tools/Start-Headless.ps1</c>).
@@ -23,8 +23,8 @@ namespace Unity.Shared
             sceneLoadReached = false;
             Headless.Activated -= OnActivated;
             Headless.Activated += OnActivated;
-            // Mute as early as -muted does (ProfilesBootstrap), before anything can play a sound.
-            if (Headless.IsActive) Profiles.SessionMuted = true;
+            // Mute as early as -muted does (SessionSwitchesBootstrap), before anything can play a sound.
+            if (Headless.IsActive) SessionSwitches.Muted = true;
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -36,7 +36,7 @@ namespace Unity.Shared
 
         static void OnActivated()
         {
-            Profiles.SessionMuted = true;
+            SessionSwitches.Muted = true;
             if (sceneLoadReached) Apply();   // set from code after startup: apply the rest now
         }
 
@@ -45,7 +45,7 @@ namespace Unity.Shared
         {
             if (applied) return;
             applied = true;
-            Profiles.SessionMuted = true;
+            SessionSwitches.Muted = true;
             Application.runInBackground = true;
             QualitySettings.vSyncCount = 0;
             Debug.LogFormat(LogType.Log, LogOption.NoStacktrace, null, "{0}", Headless.ReadyLine(Application.productName));

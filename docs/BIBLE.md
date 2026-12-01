@@ -31,10 +31,11 @@ unity/com.mindattic.unity.shared/
   Runtime/Core/   Unity.Shared.Core  (noEngineReferences, netstandard2.1 / C# 9)
                   Profiles/  Profiles, ProfileStore, Profile, ProfileSettings, CommonSettings, RgbColor, AtomicFile
                   Json/      MiniJson, JsonObject, IJsonCodec
-                  Headless.cs
+                  SessionSwitches.cs (the session mute; the one switch parser), Headless.cs
         ▲
   Runtime/        Unity.Shared       ProfilesBootstrap (roots the store at persistentDataPath),
-                                     HeadlessBootstrap, Unity colour helpers
+                                     SessionSwitchesBootstrap (-muted), HeadlessBootstrap,
+                                     UnityColorExtensions
 tests/Core.Build  compiles Runtime/Core as netstandard2.1, warnings as errors
 tests/Core.Tests  NUnit: the format, the profile store, the headless switch
 tools/Start-Headless.ps1  launches a built player headless with no window
