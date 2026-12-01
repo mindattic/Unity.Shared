@@ -75,6 +75,12 @@ Player profiles with one settings.json each, the session mute and headless mode.
   Acceptance:
   - Given `tools/Start-Headless.ps1`, when a player starts, then it logs `MINDATTIC_HEADLESS_READY <productName>`.
   Evidence: f51d7c5.
+- **S1.2.3 One session-switch reader** (debt) — MAU-T42 — MS-40
+  As a game developer, I want the session switches read in one place, so that mute and headless parse the command line
+  the same way and the profiles facade holds only profiles.
+  Acceptance:
+  - Given `-muted`, `MINDATTIC_CLI_MUTED=1` or `--headless`, when a game starts, then the session is muted and
+    settings.json is not written, as before; the parsing exists once; `Profiles` keeps only obsolete forwarders.
 
 #### F1.3 Shared assets and docs — MAU-T40 — built
 - **S1.3.1 Standard app icon** — MAU-T14 — built
@@ -108,6 +114,14 @@ The package is bug-hunted and every consuming game compiles against main.
   As a reader, I want the package's code and docs to name GridGame by its new name, so that the references stay true.
   Acceptance:
   - Given GridGame's folder move, when it lands, then `CommonSettings.cs`, the docs and the brochure use the new name.
+- **S2.2.3 Consumers, as named, compile** (membrane) — MAU-T45 — MS-40
+  Acceptance:
+  - Given main after MAU-T36 and MAU-T42, when every consumer is batch-compiled, then each builds and the docs' consumer
+    list matches the list compiled. Joins S2.2.1 and S2.2.2.
+- **S2.0.1 Hunted package, compiled consumers** (membrane) — MAU-T43 — MS-40
+  Acceptance:
+  - Given the hunt and MAU-T45 closed, when their records are cross-read, then the compile ran on a main holding every
+    hunt fix. Joins F2.1 and F2.2.
 
 ### E3. Polish and release 2 — MAU-T26 — MS-40
 The package ships as documented whole-number release 2. This epic is the release's polish and release step.
@@ -125,6 +139,10 @@ The package ships as documented whole-number release 2. This epic is the release
   Acceptance:
   - Given `docs/overview.md`, when read, then its Scope section links BIBLE.md, RELEASE.md and SPEC.md.
   Evidence: MAT-T395 (the README is a generated wiki pointer since MAU-T37, so the links live in the overview).
+- **S3.0.1 Release 2 as documented** (membrane) — MAU-T44 — MS-40
+  Acceptance:
+  - Given release 2 cut, when `package.json`, `CHANGELOG.md` and `docs/` are read together, then version, changelog and
+    docs agree and the overview links the changelog. Joins F3.1 and F3.2.
 
 ## 5. Non-functional requirements
 - **Engine-free Core** (netstandard2.1, C# 9, warnings as errors), covered by `tests/Core.Tests` (MAU-LAW-5).
@@ -151,3 +169,4 @@ The package ships as documented whole-number release 2. This epic is the release
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, code and the ticket history; release 2 is the finished product; MAU-T36 seated under MAU-T28; MAU-T33 done in the overview | MAT-T395 |
 | 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
+| 2026-12-01 | Build-up plan phase: ledger 19/19 read and seated (R12); debt S1.2.3 (MAU-T42) filed under F1.2 without reopening it (R13), required by MAU-T31, T32 and T45; membranes S2.2.3 (MAU-T45), S2.0.1 (MAU-T43), S3.0.1 (MAU-T44) | MAU-T42 |
