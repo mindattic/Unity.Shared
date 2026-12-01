@@ -150,4 +150,4 @@ The package ships as documented whole-number release 2. This epic is the release
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from the BIBLE, RELEASE, overview, code and the ticket history; release 2 is the finished product; MAU-T36 seated under MAU-T28; MAU-T33 done in the overview | MAT-T395 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
+| 2026-11-30 | MAT-T462 single-source pass: 2 renamed, 0 buckets, 3 requires added; place in the ecosystem and platform owners named | MAT-T467 |
