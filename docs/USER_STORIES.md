@@ -44,10 +44,10 @@ _Nothing recorded yet._
 | MAU-T21 | 2026-11-22 | chore | wont-do | Rename the GitHub repo to Unity.Rea.Shared, update the origin remote, and rename the local folder to D:\Projects\MindAttic\Unity.Rea.Shared | portfolio reset: Unity.Shared is MindAttic's own shared package (12 manifests use the path), not reverse-engineered; rename is churn |
 | MAU-T22 | 2026-11-22 | chore | wont-do | Update Orchestrator, Tickets, Launcher, Browser and other repos/CI/deploy scripts that hardcode the old Unity.Shared name, then verify build and tests | portfolio reset: Unity.Shared is MindAttic's own shared package (12 manifests use the path), not reverse-engineered; rename is churn |
 | MAU-T23 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
-| MAU-T24 | 2026-11-24 | fix | open | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | — |
+| MAU-T24 | 2026-11-24 | fix | closed | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | 1b6f5dd |
 | MAU-T25 | 2026-11-27 | feature | open | The package is bug-hunted and every consuming game compiles against main | — |
 | MAU-T26 | 2026-11-27 | feature | open | The package ships as documented whole-number release 2 | — |
-| MAU-T27 | 2026-11-27 | feature | open | Profiles, settings, JSON and headless mode have no known bugs | — |
+| MAU-T27 | 2026-11-27 | feature | closed | Profiles, settings, JSON and headless mode have no known bugs | children done |
 | MAU-T28 | 2026-11-27 | feature | open | Every game that references com.mindattic.unity.shared compiles against main | — |
 | MAU-T29 | 2026-11-27 | feature | open | Release 2 is cut with a changelog and a whole-number version | — |
 | MAU-T30 | 2026-11-27 | feature | closed | README links the bible and charter | children done |
@@ -66,3 +66,4 @@ _Nothing recorded yet._
 | MAU-T43 | 2026-12-01 | feature | open | Membrane of MAU-T25: the bug hunt (MAU-T27) and the consumer compile (MAU-T28) meet at main; the compile ran on a main holding every hunt fix | — |
 | MAU-T44 | 2026-12-01 | feature | open | Membrane of MAU-T26: the release cut (MAU-T29) and the docs links (MAU-T30) meet in what release 2 shows; version, changelog and docs agree | — |
 | MAU-T45 | 2026-12-01 | feature | open | Membrane of MAU-T28: the GridGame rename (MAU-T36) and the consumer compile (MAU-T31) meet in the consumer list; every game, by its current name, compiles against main | — |
+| MAU-T46 | 2026-12-01 | fix | closed | JsonObject.GetFloat returned an infinity for a finite double beyond float range (e.g. 1e39) instead of the fallback its getters promise for non-finite numbers | 1b6f5dd |
