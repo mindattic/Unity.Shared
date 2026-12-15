@@ -2,3 +2,5 @@
 bin/
 obj/
 TestResults/
+# Unity 7 writes an MSBuild project next to every asmdef, in file: packages too
+*.gen.csproj
