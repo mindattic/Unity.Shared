@@ -35,6 +35,7 @@ are in [BIBLE.md](BIBLE.md).
 - **JSON without a dependency**: a small strict JSON reader/writer that keeps key order and exact number text, behind an injectable `IJsonCodec`.
 - **Root override** for tests and automation: `Profiles.UseRoot(path)`, the `MINDATTIC_PROFILES_ROOT` environment variable or a `-profiles-root <path>` command-line switch.
 - **Session mute** for tests and automation: the `MINDATTIC_CLI_MUTED=1` environment variable or a `-muted` command-line switch (read before the first scene loads, like the root override) mutes all audio for that run only. `CommonSettings` then reports music and SFX muted at volume 0, but settings.json is never written: the player's saved volumes and mutes are untouched. `SessionSwitches.Muted` turns it on or off from code (`Profiles.SessionMuted`, `MutedOverride()` and `ApplyMutedOverride()` still forward to it, marked obsolete, until after release 2).
+- **Hyperlinked words**: text whose `[bracketed]` keywords are tappable glossary terms (`LinkedText`, UI Toolkit), a case-insensitive term registry the game fills from any source, a matcher that finds terms in plain text (plurals, longest match, whole words), and a hover/tap/hold card clamped on screen (`TermTip`) or the game's own. See [GLOSSARY.md](GLOSSARY.md).
 - **Headless mode** for scripted and automated testing, off by default: `--headless` (or `-headless`) or `MINDATTIC_HEADLESS=1` runs the real game muted, in the background, vSync off, and logs one `MINDATTIC_HEADLESS_READY <productName>` line; `Headless.IsActive` / `Headless.WhenActive(...)` let a game add its own opt-ins. `tools/Start-Headless.ps1` launches a built player that way with no window. See [Headless mode](#headless-mode).
 
 ## Quick start
@@ -139,6 +140,7 @@ All in `Unity.Shared.Core` (engine-free) unless noted.
 | `Headless.Requested(args, envValue)`, `Headless.ReadyLine(name)` | The switch/variable parsing and the ready line. |
 | `HeadlessBootstrap.Apply()` | The package's headless effects (`Unity.Shared`); called for you. |
 | `SessionSwitches.Muted` (get/set), `MuteRequested()`, `ApplyMuteRequest()` | The session mute; `SessionSwitchesBootstrap` (`Unity.Shared`) applies `-muted` / `MINDATTIC_CLI_MUTED` for you. |
+| `TermMarkup`, `TermRegistry<T>`, `TermMatcher` (`Unity.Shared.Core.Glossary`); `LinkedText`, `LinkedTextStyle<T>`, `TermTip` (`Unity.Shared.Glossary`) | Hyperlinked words; see [GLOSSARY.md](GLOSSARY.md). |
 | `SessionSwitches.IsTruthy(v)`, `HasSwitch(args, ...)`, `CommandLineArgs()` | The one switch and variable parser the mute, headless mode and the root override share. |
 
 ## Headless mode
@@ -198,6 +200,8 @@ unity/com.mindattic.unity.shared/
   Runtime/Core/SessionSwitches.cs       the session mute and the one switch/variable parser
   Runtime/Core/Headless.cs              the --headless / MINDATTIC_HEADLESS switch
   Runtime/Core/Json/                    MiniJson, JsonObject, IJsonCodec
+  Runtime/Core/Glossary/                TermMarkup (the [term] grammar), TermRegistry, TermMatcher
+  Runtime/Glossary/                     LinkedText, LinkedTextStyle, TermTip (UI Toolkit)
   Runtime/Core/Profiles/                Profiles, ProfileStore, Profile, ProfileSettings, CommonSettings, RgbColor, AtomicFile
 tests/Core.Build/                       compiles Runtime/Core as netstandard2.1, warnings as errors
 tests/Core.Tests/                       NUnit tests of the format, the profile store and the headless switch
