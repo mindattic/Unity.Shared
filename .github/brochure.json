@@ -42,13 +42,13 @@
   "stack": ["C# 9", "Unity 6", ".NET Standard 2.1", "NUnit"],
   "ecosystem": {
     "text": [
-      "Unity.Shared sits under every MindAttic Unity game: GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve and the Unity.Rea games all reference it by path.",
+      "Unity.Shared sits under every MindAttic Unity game: Convergence.Game, TownWalker, Unity.Cursory, Unity.Eve and the Unity.Rea games all reference it by path.",
       "It deliberately stays small. Networking lives in Unity.Multiplayer, UI in MindAttic.Components, and Unreal games get the same headless contract from Unreal.Shared."
     ],
     "related": [
       { "name": "Unity.Multiplayer", "text": "The sibling package for networked play" },
       { "name": "Unreal.Shared", "text": "The same headless contract for Unreal games" },
-      { "name": "GridGame.Unity", "text": "A tactics RPG built on it" },
+      { "name": "Convergence.Game", "text": "A tactics RPG built on it" },
       { "name": "Unity.Cursory", "text": "A co-op physics puzzle built on it" },
       { "name": "Unity.Eve", "text": "A survival-horror RPG slice built on it" }
     ]

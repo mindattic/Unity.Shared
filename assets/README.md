@@ -9,8 +9,8 @@ and 256 px, each 32-bit.
 ### Why this file exists
 
 Until now this icon only ever existed as a byte-identical side effect of how certain Unity
-Editor projects were built — Unity.Eve, Unity.Cursory, Unity.SpaceGod, Unity.GridGame,
-TownWalker (`GridGameCaravan.exe`) and UnityRonin all ship an exe with the exact same
+Editor projects were built — Unity.Eve, Unity.Cursory, Unity.SpaceGod, Convergence.Game,
+TownWalker and UnityRonin all ship an exe with the exact same
 icon resource (SHA256 `5be81b3fa7df7c08cadee6f79d6ff3fe95481420f166ba8127390ea669c8b12c`), but no
 repo in the workspace had a checked-in `.ico` asset for it. Nothing enforced the standard, so a
 project built a different way — Unity.Chain — shipped with a blank icon instead.

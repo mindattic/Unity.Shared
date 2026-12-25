@@ -183,7 +183,7 @@ Headless.IsActive = true;                          // override from code (tests,
 
 ## JSON: why the package carries its own
 
-Games already ship their own Newtonsoft.Json (Unity.GridGame's GridGameGaiden player bundles `Newtonsoft.Json.dll`), so a second copy here would clash, and System.Text.Json is not part of Unity's .NET Standard 2.1 profile. Unity's `JsonUtility` drops unknown fields and needs the engine. So `Unity.Shared.Core` has `MiniJson`, about 300 lines of strict RFC 8259 reading and writing into an ordered `JsonObject` that keeps exact number text. It sits behind `IJsonCodec`: a game that wants Newtonsoft passes its own codec (`new ProfileStore(root, myCodec)` or `Profiles.UseDataPath(path, myCodec)`) that converts to and from `JsonObject`.
+Games already ship their own Newtonsoft.Json (Convergence.Game's Convergence player bundles `Newtonsoft.Json.dll`), so a second copy here would clash, and System.Text.Json is not part of Unity's .NET Standard 2.1 profile. Unity's `JsonUtility` drops unknown fields and needs the engine. So `Unity.Shared.Core` has `MiniJson`, about 300 lines of strict RFC 8259 reading and writing into an ordered `JsonObject` that keeps exact number text. It sits behind `IJsonCodec`: a game that wants Newtonsoft passes its own codec (`new ProfileStore(root, myCodec)` or `Profiles.UseDataPath(path, myCodec)`) that converts to and from `JsonObject`.
 
 ## Naming
 

@@ -16,7 +16,7 @@ versioned settings.json each, safe atomic files, a dependency-free JSON codec, a
 ## 2. The milestone: Unity.Shared 2 {#milestone}
 - **Milestone:** MS-40, "Unity.Shared 2: the stable profile, settings and headless package every game uses"
 - **Published means:** a local UPM package consumed by `file:` path from the sibling checkout, with docs on
-  GitHub Pages. Consumers today: GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin
+  GitHub Pages. Consumers today: Convergence.Game, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin
   and the 7 Unity.Rea.* games (Chain, Hare, Incognito, Overworld, ProjectVania, QuickDuel, Ricochet).
 - **The natural stopping point:** the package already does what its games use (profiles, settings v1, mute,
   headless). A finished library is a documented whole-number version (HOUSE-LAW-1; today's `1.1.0` is not one)

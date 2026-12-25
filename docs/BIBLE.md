@@ -44,7 +44,7 @@ tools/Start-Headless.ps1  launches a built player headless with no window
   `CommonSettings` block plus a free-form `game` `JsonObject`.
 - **Verbs:** list / select / create / rename / delete-to-trash profiles; load and atomically save settings;
   resolve the root override, session mute and headless switch once, before the first scene loads.
-- **Consumers** reference it by `file:../../Unity.Shared/unity/com.mindattic.unity.shared`: GridGame.Unity,
+- **Consumers** reference it by `file:../../Unity.Shared/unity/com.mindattic.unity.shared`: Convergence.Game,
   TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the Unity.Rea.* games.
 
 ## 5. The Laws {#MAU-§5}

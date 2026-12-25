@@ -14,7 +14,7 @@ status: living
 
 Unity.Shared (`com.mindattic.unity.shared`) is the Unity package every MindAttic game references for the player's
 profile and its one settings.json, the session mute and the shared `--headless` mode. It is for MindAttic's Unity
-games (GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the Unity.Rea.*
+games (Convergence.Game, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the Unity.Rea.*
 games) and the developers who build them. A player's name, colour, volumes and language look the same from game to
 game, a damaged settings file never crashes a game, and game logic that reads settings is testable without Unity.
 The finished product is release 2: today's package, bug-hunted, compiled by every consumer, with a changelog and a
@@ -159,7 +159,7 @@ The package ships as documented whole-number release 2. This epic is the release
 ## 6. Interfaces and dependencies
 - **Platform owners it relies on** (`docs/ECOSYSTEM.md`): none; it is itself the platform for Unity profiles and settings (UI controls stay in MindAttic.Components).
 - **Uses:** nothing outside Unity; its JSON codec is its own.
-- **Used by:** GridGame.Unity, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the Unity.Rea.*
+- **Used by:** Convergence.Game, TownWalker, Unity.Cursory, Unity.Eve, Unity.SpaceGod, UnityRonin and the Unity.Rea.*
   games, by `file:../../Unity.Shared/unity/com.mindattic.unity.shared`; Unity.Multiplayer's front end reads the
   profile through `ProfileIdentitySource`.
 - **Contract:** `Profiles.Current.Settings.Common` and the `mindattic.settings` v1 format in the overview.
